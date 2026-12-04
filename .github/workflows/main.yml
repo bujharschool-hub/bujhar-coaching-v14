@@ -1,0 +1,49 @@
+name: Build Bujhar Coaching Centre APK v14
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Organize Web Files & Verify Syntax
+        run: |
+          mkdir -p www
+          cp index.html style.css app.js www/
+          node --check www/app.js
+
+      - name: Install Capacitor & Add Android Platform
+        run: |
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Bujhar Coaching APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bujhar-Coaching-Centre-v14-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
