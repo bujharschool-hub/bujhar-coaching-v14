@@ -1,0 +1,14 @@
+{
+  "name": "bujhar-coaching-centre",
+  "version": "14.0.0",
+  "description": "Bujhar Coaching Centre Management System APK",
+  "main": "www/index.html",
+  "scripts": {
+    "build": "node --check www/app.js && echo 'Syntax OK'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  }
+}
